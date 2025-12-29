@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026年 恋みくじ</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", sans-serif;
+  background: #f7f2ee;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  max-width: 390px;
+  width: 100%;
+  padding: 24px 16px 40px;
+}
+
+/* 共通 */
+.center { text-align: center; }
+
+/* ボタン */
+button {
+  margin: 20px auto 0;
+  display: block;
+  padding: 14px 30px;
+  border-radius: 30px;
+  border: none;
+  background: #333;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* ===== おみくじ前 ===== */
+.omikuji-box {
+  margin: 40px auto 20px;
+  width: 120px;
+  height: 160px;
+  background: linear-gradient(#d6a25c, #b97a3c);
+  border-radius: 12px;
+  position: relative;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+}
+.omikuji-box::before {
+  content: "";
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 44px;
+  background: #f4e5c6;
+  border-radius: 4px;
+}
+.omikuji-label {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  padding: 6px 10px;
+  font-weight: bold;
+  color: #c0392b;
+  border-radius: 4px;
+}
+
+/* ===== 結果画面 ===== */
+.result-view {
+  display: none;
+}
+
+.result-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.result-rank {
+  margin: 16px auto;
+  width: 90px;
+  height: 150px;
+  border: 3px solid #e74c3c;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  color: #e74c3c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+
+.result-text {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+/* 詳細誘導 */
+.detail {
+  margin: 26px 0 10px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* 鑑定師 */
+.teacher {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+
+.teacher-name {
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.teacher-desc {
+  font-size: 13px;
+  color: #555;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+  <!-- おみくじ前 -->
+  <div id="before" class="center">
+    <h2>2026年 恋みくじ</h2>
+    <div class="omikuji-box">
+      <div class="omikuji-label">おみくじ</div>
+    </div>
+    <button onclick="draw()">おみくじを引く</button>
+  </div>
+
+  <!-- 結果画面 -->
+  <div id="after" class="result-view">
+
+    <div class="center">
+      <div class="result-title">あなたの恋愛運性</div>
+      <div id="rank" class="result-rank"></div>
+      <div id="text" class="result-text"></div>
+    </div>
+
+    <div class="detail">運勢について<br>詳しく知りたい方はこちら▼</div>
+
+    <div class="teacher">
+      <div class="teacher-name">凪先生はこちら</div>
+      <div class="teacher-desc">2025年間ランキングNo1鑑定師</div>
+    </div>
+
+    <div class="teacher">
+      <div class="teacher-name">杏月先生はこちら</div>
+      <div class="teacher-desc">チャット／電話／対面 実績No1先生</div>
+    </div>
+
+    <div class="teacher">
+      <div class="teacher-name">星洸先生はこちら</div>
+      <div class="teacher-desc">高評価レビュー／満足度No1先生</div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+const fortunes = [
+  { rank:"大吉", text:"願いが叶いやすい年。自身を持って進んで良し！" },
+  { rank:"中吉", text:"知人、職場、趣味など人との縁が運気を高める兆し！" },
+  { rank:"小吉", text:"日々の小さな幸せを大切に！自然と運が寄ってくる！" },
+  { rank:"吉", text:"安定した流れの年。継続がカギ！" }
+];
+
+function draw() {
+  const r = fortunes[Math.floor(Math.random() * fortunes.length)];
+  document.getElementById("rank").textContent = r.rank;
+  document.getElementById("text").textContent = r.text;
+
+  document.getElementById("before").style.display = "none";
+  document.getElementById("after").style.display = "block";
+}
+</script>
+
+</body>
+</html>
